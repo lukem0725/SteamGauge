@@ -1,7 +1,8 @@
 /**
  * lib/auth/sign-in-link.ts
  *
- * The "Sign in with Steam" link, and the return path it carries (v1.13).
+ * The "Sign in with Steam" link, the sign-in page link (v1.15), and the
+ * return path they carry (v1.13).
  * Pure and dependency-free, so both Server and Client Components use it.
  *
  * Signing in from /wishlist brings the visitor back to /wishlist. The return
@@ -26,6 +27,19 @@ const RETURN_PATH = /^\/(?:dashboard|wishlist|deals|search|game\/[1-9]\d{0,6})(?
 export function safeReturnPath(value: string | null | undefined): string | null {
   if (typeof value !== "string" || value.length > 240) return null;
   return RETURN_PATH.test(value) ? value : null;
+}
+
+/**
+ * SteamGauge's own sign-in page (v1.15): "Sign in with Steam" plus the demo
+ * account. Links that ask a visitor to sign in (the top bar, Deals' Watch,
+ * the game page) lead here, so a visitor without Steam sees the demo option.
+ */
+export const SIGN_IN_PAGE_PATH = "/signin";
+
+/** "/signin?next=%2Fwishlist", or the bare page for anything else. */
+export function signInPageHref(returnTo?: string | null): string {
+  const next = safeReturnPath(returnTo);
+  return next ? `${SIGN_IN_PAGE_PATH}?next=${encodeURIComponent(next)}` : SIGN_IN_PAGE_PATH;
 }
 
 /** "/api/auth/steam/login?next=%2Fwishlist", or the bare route for anything else. */

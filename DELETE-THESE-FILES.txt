@@ -1,0 +1,10 @@
+SteamGauge v1.15 removes these files. Delete them from your project, then copy the rest of this zip over it:
+
+  .github/workflows/sample-players.yml
+  app/api/cron/sample-players/route.ts     (and the empty sample-players/ folder)
+  lib/player-counts.ts
+  lib/steam/player-recorder.ts
+  supabase/migrations/0004_player_counts.sql
+
+Optional: run supabase/migrations/0005_remove_player_counts.sql in Supabase's SQL Editor.
+It is safe whether or not you ever ran 0004.

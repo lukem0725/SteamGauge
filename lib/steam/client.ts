@@ -27,6 +27,8 @@
  */
 import "server-only";
 
+import { demoSteamResponse } from "@/lib/demo/steam-fixtures";
+
 import type { SteamUpstream } from "./ttl";
 
 // -----------------------------------------------------------------------------
@@ -199,6 +201,11 @@ export function steamWebApi(
   params: SteamParams,
   options: SteamRequestOptions,
 ): Promise<unknown> {
+  // The demo account (v1.15, lib/demo) is answered from sample data: Steam is
+  // never asked about it, so no key is sent and no quota is charged.
+  const demo = demoSteamResponse(method, params);
+  if (demo !== undefined) return Promise.resolve(demo);
+
   const path = lookup(WEB_API_METHODS, method, "webapi");
   const url = buildUrl(WEB_API_ORIGIN, path, params, "webapi", method);
   // Steam accepts the key only as a query parameter. This is why URLs are

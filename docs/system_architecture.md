@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Status** | v1.14.2: fixes the Vercel build of v1.14.1: the price history panel read `dataUpdateCount` from `useQuery`'s result, which TanStack Query does not expose there (it is on the query's own state); it now reads `queryClient.getQueryState(key).dataUpdateCount`. The test harness's TanStack type stub had wrongly allowed it and now matches the real types · v1.14.1: the Deals dropdown shows the full price history again. When IsThereAnyDeal could not be read (slow, busy, throttled), the history route used to send SteamGauge's own few-day record as if it were the full history, and caches kept it for up to an hour; it is now a labelled, never-cached stand-in that the browser replaces once ITAD answers. One query key, `["price-history", appid]`, for the dropdown, game page and Wishlist · v1.14: SteamGauge opens on Deals: `/` redirects to `/deals` for everyone (signed in or not, no sign-in screen), the Deals tab is highlighted on arrival, the brand links there, and sign-outs and failed sign-ins land there too, with the sign-in error shown above the deals · v1.13: public browsing. Signed-out visitors can use Deals, search (header and the new `/search` page) and game pages; Dashboard and Wishlist show a "Steam Account Required" card with "Sign in with Steam" (which returns to the same page); the top bar shows the Steam avatar, name and "Sign Out", or "Sign in with Steam"; user-only API routes answer 401 `auth_required`, with an edge middleware as a fast first check · v1.12.2: peak date removed; ITAD's player stats are counts only (no date field), so the All-Time Peak Players card shows ITAD's count alone · v1.12.1: the All-Time Peak Players card shows "Achieved on Nov 10, 2023" when the date is known; ITAD reports no dates, so that is when SteamGauge's own recording is the highest figure, and otherwise the count stands alone · v1.12: player history chart and every estimate removed; the game page shows a "Current In-Game Players" badge (live from Steam) under the review badge, and a Player peaks panel under About this game with IsThereAnyDeal's 24-hour and all-time peaks ("N/A" when missing) · v1.11.2: every player chart range works: 1m to max draw a dashed "Estimated historical trend" from release (at the all-time peak) to where SteamGauge's tracking began, with rises during Steam sales from IsThereAnyDeal's price history, then the solid recorded line; the all-time card shows IsThereAnyDeal's overall peak and when hourly tracking began · v1.11.1: the players panel no longer shows "Player counts could not be loaded": the route degrades instead of answering 503 when recordings can't be read (for example, migration 0004 not yet run), 24-hour and all-time peaks also come from IsThereAnyDeal, and a dashed, labelled estimate fills 48h and 1w until enough is recorded · v1.11: game page adds the Steam review rating, a player stats header (now, 24-hour peak, recorded all-time peak) and a concurrent-player history chart with 48h–max ranges, from player counts SteamGauge records itself (migration 0004, hourly sampler) · v1.10: Dashboard toolbar (title/tag filter, play status, tag, 10 sorts), Detailed/Compact cards, titles open the game page, bulk library store data · v1.9.1: shared site footer with "Made for MIS325." on every page · v1.9: performance: hover prefetch, one-frame Deals drawer, in-memory cache, CDN sharing of per-game data, cached ITAD ids, parallel Wishlist refresh · v1.8.1: query client moved to the root layout (fixes the "No QueryClient set" boot crash) · v1.8: Steam colour theme, global game search in the top bar with a game page, title filters on Deals, Dashboard and Wishlist · v1.7.2: store links in the price breakdown, new Deals dropdown layout, duplicate-name fix, 5 features max on Wishlist cards · v1.7.1: Wishlist cards show Genres · v1.7: wider layout (1600px) on every tab; Wishlist facts under the image; Deals dropdown with header image, 3 tags, no Features; title text is the row toggle |
-| **Date** | 2026-12-11 (v1.14.2); 2026-11-19 (v1.11–v1.14.1); 2026-11-17 (v1.8–v1.9); v1.3–v1.7.2: 2026-11-16; v1.2: 2026-11-14 |
+| **Status** | v1.15: a demo account for visitors without Steam: the new `/signin` page and the "Steam Account Required" card show username `demo` and password `steamgauge`, and signing in with them opens a sample Steam profile (library, playtimes, wishlist) served from sample data; the player-count recording kept since v1.11 (hourly sampler, migration 0004) is removed, with an optional `0005` migration to drop its tables · v1.14.2: fixes the Vercel build of v1.14.1: the price history panel read `dataUpdateCount` from `useQuery`'s result, which TanStack Query does not expose there (it is on the query's own state); it now reads `queryClient.getQueryState(key).dataUpdateCount`. The test harness's TanStack type stub had wrongly allowed it and now matches the real types · v1.14.1: the Deals dropdown shows the full price history again. When IsThereAnyDeal could not be read (slow, busy, throttled), the history route used to send SteamGauge's own few-day record as if it were the full history, and caches kept it for up to an hour; it is now a labelled, never-cached stand-in that the browser replaces once ITAD answers. One query key, `["price-history", appid]`, for the dropdown, game page and Wishlist · v1.14: SteamGauge opens on Deals: `/` redirects to `/deals` for everyone (signed in or not, no sign-in screen), the Deals tab is highlighted on arrival, the brand links there, and sign-outs and failed sign-ins land there too, with the sign-in error shown above the deals · v1.13: public browsing. Signed-out visitors can use Deals, search (header and the new `/search` page) and game pages; Dashboard and Wishlist show a "Steam Account Required" card with "Sign in with Steam" (which returns to the same page); the top bar shows the Steam avatar, name and "Sign Out", or "Sign in with Steam"; user-only API routes answer 401 `auth_required`, with an edge middleware as a fast first check · v1.12.2: peak date removed; ITAD's player stats are counts only (no date field), so the All-Time Peak Players card shows ITAD's count alone · v1.12.1: the All-Time Peak Players card shows "Achieved on Nov 10, 2023" when the date is known; ITAD reports no dates, so that is when SteamGauge's own recording is the highest figure, and otherwise the count stands alone · v1.12: player history chart and every estimate removed; the game page shows a "Current In-Game Players" badge (live from Steam) under the review badge, and a Player peaks panel under About this game with IsThereAnyDeal's 24-hour and all-time peaks ("N/A" when missing) · v1.11.2: every player chart range works: 1m to max draw a dashed "Estimated historical trend" from release (at the all-time peak) to where SteamGauge's tracking began, with rises during Steam sales from IsThereAnyDeal's price history, then the solid recorded line; the all-time card shows IsThereAnyDeal's overall peak and when hourly tracking began · v1.11.1: the players panel no longer shows "Player counts could not be loaded": the route degrades instead of answering 503 when recordings can't be read (for example, migration 0004 not yet run), 24-hour and all-time peaks also come from IsThereAnyDeal, and a dashed, labelled estimate fills 48h and 1w until enough is recorded · v1.11: game page adds the Steam review rating, a player stats header (now, 24-hour peak, recorded all-time peak) and a concurrent-player history chart with 48h–max ranges, from player counts SteamGauge records itself (migration 0004, hourly sampler) · v1.10: Dashboard toolbar (title/tag filter, play status, tag, 10 sorts), Detailed/Compact cards, titles open the game page, bulk library store data · v1.9.1: shared site footer with "Made for MIS325." on every page · v1.9: performance: hover prefetch, one-frame Deals drawer, in-memory cache, CDN sharing of per-game data, cached ITAD ids, parallel Wishlist refresh · v1.8.1: query client moved to the root layout (fixes the "No QueryClient set" boot crash) · v1.8: Steam colour theme, global game search in the top bar with a game page, title filters on Deals, Dashboard and Wishlist · v1.7.2: store links in the price breakdown, new Deals dropdown layout, duplicate-name fix, 5 features max on Wishlist cards · v1.7.1: Wishlist cards show Genres · v1.7: wider layout (1600px) on every tab; Wishlist facts under the image; Deals dropdown with header image, 3 tags, no Features; title text is the row toggle |
+| **Date** | 2026-12-11 (v1.14.2–v1.15); 2026-11-19 (v1.11–v1.14.1); 2026-11-17 (v1.8–v1.9); v1.3–v1.7.2: 2026-11-16; v1.2: 2026-11-14 |
 | **Scope** | Technical core, data model, Steam data caching strategy, security configuration |
-| **Schema source** | `steamlite_init.sql` (applied in Supabase 2026-11-14), plus `0002_price_history.sql`, `0003_search_steam_apps.sql` and `0004_player_counts.sql` (v1.11, not yet applied). Sections 4.4 and 5.6 mirror them. |
+| **Schema source** | `steamlite_init.sql` (applied in Supabase 2026-11-14), plus `0002_price_history.sql`, `0003_search_steam_apps.sql`, and `0005_remove_player_counts.sql` (v1.15, optional: drops what the removed `0004_player_counts.sql` created, and does nothing if 0004 was never run). Sections 4.4 and 5.6 mirror them. |
 | **Stack** | React, Tailwind CSS, Next.js (Route Handlers as serverless functions), Supabase (Postgres) |
 
 ---
@@ -106,11 +106,13 @@ Three Web API services added in v1.3–v1.4 need no key and no Storefront budget
   | `/` (v1.14) | Redirect (307) to `/deals` | Same: Deals is the home view for everyone |
   | `/deals` | The home view. The full deals table; no owned/wishlist filters ("Sign in with Steam to …") and every Watch is a sign-in link | As before, with personal flags and Watch |
   | `/search?q=` (new) | Search results page | Same |
+  | `/signin` (v1.15) | "Sign in with Steam" and the demo account; `?next=` is kept for both | Redirect to `?next` or `/dashboard` |
   | `/game/[appid]` (and `/app/[appid]`, which permanently redirects there, Steam's own URL shape) | The whole game page; "Sign in to watch" instead of Watch | With Watch |
   | `/dashboard`, `/wishlist` | A "Steam Account Required" card (`components/sign-in-required.tsx`): the heading, "Connect your Steam account to view your personalized dashboard, track your wishlist deals, and sync your game collection.", a large "Sign in with Steam" button, a note that sign-in happens on Steam's site, and a link to the deals | The dashboard and wishlist |
 
   Before v1.13 every page redirected signed-out visitors to `/`, a sign-in screen; since v1.14 there is no sign-in screen at all, and `/` is only a redirect to Deals (ADR-40). Pages now read the session through `getCurrentSession`/`getCurrentUser` (`lib/auth/current-user.ts`, React `cache`, so the layout and the page share one lookup).
   - **Sign in and come back.** Every "Sign in with Steam" link is `/api/auth/steam/login?next=<page>` (`signInHref` in `lib/auth/sign-in-link.ts`), a plain `<a>`, never `next/link`, so a prefetch cannot start the OpenID flow. Section 6.2 covers the return path.
+  - **Demo account (v1.15, ADR-42).** For visitors without a Steam account, such as a grader. `/signin` (`app/(app)/signin/page.tsx`), and the "Steam Account Required" card on Dashboard and Wishlist, show "No Steam account? Use the demo account" with username `demo` and password `steamgauge` in plain view and a form to type them into (`DemoSignIn` in `components/sign-in-required.tsx`; a plain HTML form). It posts to `POST /api/auth/demo` (section 6.2). The demo profile, "Demo Player", owns 30 real Steam games with made-up playtimes (6 never played, 4 played in the last two weeks) and has 13 games on its Steam wishlist; names, art, prices, reviews and deals are Steam's own. Its watchlist is emptied at every demo sign-in. Since v1.15 the links that ask a visitor to sign in (the top bar, Deals' Watch and filter hints, the game page's "Sign in to watch") open `/signin?next=<page>` (`signInPageHref`), which offers both; the Steam button and the auth-error "Try again" still go straight to Steam. `DEMO_ACCOUNT=off` turns the form and the route off.
 - **App shell.** `app/(app)/layout.tsx` wraps every app page with the dark page surface and the navigation. All pages and the nav share the root query client, so data loaded on one page survives navigation and an action on one page can refresh another (watching a game from Deals refreshes the Wishlist, and the reverse). Navigation (`components/app-nav.tsx`) links Dashboard, Deals, and Wishlist: a sticky top bar at 640px and wider, and a fixed bottom tab bar on phones. The current page is marked with `aria-current="page"` as well as colour. The brand links to `/deals`, the home view (v1.14; before, signed-in users went to `/dashboard`), so the Deals tab is the highlighted one on arrival. Since v1.13 the layout reads the signed-in user only for the account area at the top right: the Steam avatar (32 px, a lettered square if there is none), the persona name (hidden on phones) and a "Sign Out" form POST; or, signed out, a "Sign in with Steam" button ("Sign in" on phones) that returns to the current page. A database failure there shows the signed-out bar rather than an error. The layout is never the access check, because layouts are not re-rendered on every navigation: each page decides what a signed-out visitor sees. `loading.tsx` and `error.tsx` in the same folder keep the wait and failure screens in the same dark design; the error screen never shows the error's message.
 - **Dashboard** (`/dashboard`). One library request drives the Library Health banner and the library list below it. The banner's three stat cards are toggle buttons (`aria-pressed`) that choose the list: **Games owned** lists every game A to Z, **Lifetime hours** lists every game by playtime (most first), and **Unplayed backlog** (the default) lists games with exactly 0 minutes played, A to Z. The list heading and count follow the selection and are announced politely to screen readers. Lists show 24 games at a time with a "Show more" button. Since v1.10 prices come from one bulk request instead (below); before, each Backlog card looked up its own price with Storefront `appdetails` as it scrolled into view (24 Storefront calls per page). The card's value rating divides the current US store price by a game length that is **simulated** from the AppID and labelled as such in the UI; there is no real length data source yet. After a stale answer the client re-checks at most twice, 4 seconds apart, then stops.
 - **Dashboard controls (v1.10).** One toolbar (`components/dashboard-view.tsx`, logic in `lib/library-view.ts`) applies to all three sections the stat cards choose (All games, Lifetime hours, Unplayed backlog). Filters and sort carry over when switching sections.
@@ -180,10 +182,7 @@ Three Web API services added in v1.3–v1.4 need no key and no Storefront budget
   - **No peak date (v1.12.2).** ITAD's `players` object is counts only (`recent`, `day`, `week`, `peak`); `ItadPlayersData` in `lib/steam/composites.ts` and its parser read exactly those four, and nothing else is stored. The all-time card therefore shows ITAD's count with no date. *v1.12.1 briefly showed "Achieved on …" from SteamGauge's own recordings when they held the highest figure; that was removed (ADR-37), along with `recordedAllTimePeak`, `allTimeAt`, `allTimeSource` and `formatPeakDate`.*
   - **Formatting:** whole numbers with thousands separators ("1,248,592", `formatPlayerCount`). Anything missing shows "N/A" in the same fixed-height card (`min-h-[6.5rem]`), with a note: "Not tracked for this game" (ITAD has no figure, common for niche titles), "Couldn't be loaded just now" (ITAD failed; `playerPeaks` is in `unavailable`), or "Not available" (no ITAD key). The badge shows "N/A Current In-Game Players" when Steam has no count. While loading, both show skeletons.
   - **Data:** insights in full mode includes `playerPeaks: { day, allTime }` from `getItadPlayers` (ITAD `games/info/v2` `players.day` and `players.peak`, cached 1 hour for everyone). It is null in card mode and without an ITAD key. A game ITAD has no counts for gives `{ day: null, allTime: null }`, which is not an error. An ITAD failure marks the `playerPeaks` section unavailable, so, like any incomplete answer, the response is not shared by the CDN and a hover prefetch is declined.
-- **Player count recordings (v1.11; kept but not shown since v1.12.2).** Neither Steam nor any public API publishes historical player counts, and SteamDB's terms forbid scraping its charts, so SteamGauge records its own for a future measured chart:
-  - Every live `GetNumberOfCurrentPlayers` refresh (the 10-minute insights cache) records a reading through `record_player_count`, via the `onRefreshed` hook in `lib/steam/endpoints.ts` (`lib/steam/player-recorder.ts`; never throws, logs only the Postgres error code).
-  - `GET /api/cron/sample-players` reads current players for up to 300 games an hour: watched games first (most watchers first), then games viewed in the last 14 days. It runs 5 at a time on the cron quota tier and stops early on `quota_exhausted` or `throttled`, then purges fine-grained rows older than 31 days. Since v1.12, opening a game's details (insights in full mode, not a hover prefetch) notes interest (`note_player_interest`, at most once an hour per game) after the response is sent.
-  - Nothing reads the recordings since v1.12.2 (v1.12.1 used them to date the all-time peak). To stop collecting, disable the GitHub workflow; the per-view recording costs no extra Steam calls.
+- *Player count recordings (v1.11–v1.14.2) were removed in v1.15 (ADR-43). From v1.11, every live `GetNumberOfCurrentPlayers` refresh was saved to `player_counts` / `player_counts_daily` (migration 0004), an hourly GitHub workflow called `GET /api/cron/sample-players` for up to 300 games, and opening a game noted interest for it. Nothing showed the readings after v1.12.2. `lib/player-counts.ts`, `lib/steam/player-recorder.ts`, the cron route, `.github/workflows/sample-players.yml` and `0004_player_counts.sql` are gone; `0005_remove_player_counts.sql` drops the tables, functions and the `steam_apps.players_viewed_at` column, and is safe whether or not 0004 was ever run. The live count and the ITAD peaks are unchanged.*
 - **Title filters (v1.8).** Deals, Dashboard and Wishlist each have a filter box (`components/title-filter.tsx`) that narrows the list already on screen. They never call the server or change the URL.
   - Matching uses `matchesTitle` in `lib/title-search.ts`: every word typed must appear in the title, in any order. Case, accents, ™/®/© and punctuation are ignored, and Roman numerals match digits ("civilization 6" finds "Civilization VI").
   - Deals: next to "Sort by". The title is part of the filter state, counts as an active filter, and "Reset filters" clears it.
@@ -214,6 +213,7 @@ Route Handlers under `app/api/`. The proxy exposes **fixed, purpose-built endpoi
 | `GET /api/auth/steam/login` | OpenID redirect | No |
 | `GET /api/auth/steam/callback` | OpenID `check_authentication` | No |
 | `POST /api/auth/logout` | none | Yes |
+| `POST /api/auth/demo` (v1.15) | none (sample data for the demo profile) | No; demo username and password, same-origin, 10/minute per IP |
 | `GET /api/players/[steamid]` | `ISteamUser/GetPlayerSummaries` | Yes |
 | `GET /api/players/[steamid]/games` | `IPlayerService/GetOwnedGames` | Yes |
 | `GET /api/players/[steamid]/recent` | `IPlayerService/GetRecentlyPlayedGames` | Yes |
@@ -232,7 +232,6 @@ Route Handlers under `app/api/`. The proxy exposes **fixed, purpose-built endpoi
 | `GET /api/apps/[appid]/insights?mode=full\|card` | `GetNumberOfCurrentPlayers`, `GetItems` (one app), `GetTagList`, Storefront `appdetails` (full mode only), ITAD lookup + prices (full mode only), `GetAppReviews` (full mode, v1.11), ITAD `games/info/v2` player peaks (full mode, v1.12); all cached | Public (v1.13): 60/minute per IP signed out |
 | `GET /api/wishlist/[appid]/history` | ITAD ID lookup + `games/history` (all years); fallback: Storefront `appdetails` (price only), then reads `price_history` | Public (v1.13): 60/minute per IP signed out |
 | `GET /api/cron/track-prices` | Storefront `appdetails` (price only) per tracked app, at most 100 per run | `CRON_SECRET` bearer token |
-| `GET /api/cron/sample-players` | `GetNumberOfCurrentPlayers` for up to 300 games per run, cron quota tier (v1.11) | `CRON_SECRET` bearer token |
 
 **Access (v1.13).** `lib/api/access.ts` lists every route as `public`, `user`, `cron` or `auth`, and a test fails if a route file is missing from the list or the list names a route that does not exist.
 - **user** (`/api/wishlist`, `/api/wishlist/[appid]`, `/api/library/store`, `/api/players/[steamid]/games`): without a valid session, `401 {"error":"auth_required"}` with `Cache-Control: no-store`, before any read or write. `middleware.ts` matches exactly these paths (`/api/wishlist/:appid` is one segment, so the public `/api/wishlist/[appid]/history` is not matched) and turns away a request whose `__Host-session` cookie is missing or not 43 base64url characters, at the edge, before a function starts. It is a fast path, not the check: only the database knows whether a session is real, unexpired and not signed out, so every user-only route still verifies it and would answer the same 401 without the middleware.
@@ -270,7 +269,7 @@ Notes on the search and wishlist routes:
   - **Client side** (`components/game-queries.ts`): a stand-in is never fresh (`staleTime` 0), is rechecked every 5 s up to 4 times (longer than the lease), and never counts as cached for hover prefetch. While it shows, the panel says "Loading full price history from IsThereAnyDeal. Showing SteamGauge's own record for now."; after the rechecks it offers "Try again". A hover prefetch still never gets a stand-in: it is declined.
   - **Query key** `["price-history", appid]` (was `["wishlist", "history", appid]`), shared by the Deals dropdown, the game page and Wishlist cards. Under the old prefix, the game page's Watch button, which invalidates `["wishlist"]`, also threw away every loaded history.
 - **Price tracking job.** `GET /api/cron/track-prices` refreshes the price of every tracked app once a day so history grows even when nobody opens the app. Schedule it in `vercel.json` (`{ "crons": [{ "path": "/api/cron/track-prices", "schedule": "17 9 * * *" }] }`). It answers 401 unless the request carries `Authorization: Bearer $CRON_SECRET`, and refuses to run at all if that secret is unset or shorter than 16 characters.
-- **Player sampling job (v1.11).** `GET /api/cron/sample-players` (bearer check shared with track-prices in `lib/api/cron-auth.ts`, constant-time) returns `{ apps, read, failed, stoppedEarly, purged }`. It is **not** in `vercel.json`: Vercel's Hobby plan runs cron jobs at most once a day, and an hourly sampler needs more. `.github/workflows/sample-players.yml` calls it at minute 11 of every hour (and on manual dispatch) using the repository secrets `STEAMGAUGE_URL` and `CRON_SECRET`; it does nothing if they are unset. On Vercel Pro, add `{ "path": "/api/cron/sample-players", "schedule": "11 * * * *" }` to `vercel.json` instead. Supabase `pg_cron` with `pg_net` would also work.
+- *Player sampling job (v1.11): removed in v1.15, with the hourly workflow (section 4.1).*
 
 Every handler runs the same pipeline, implemented once in `lib/steam/cached-fetch.ts`:
 
@@ -286,7 +285,7 @@ Response envelope, so the UI can always show data age:
 
 `private` and `not_found` are HTTP 200 with `data: null`: they are valid answers about the data. Failures are `{ "error": "<code>" }` with a matching HTTP status (400, 401, 500, 502, 503) and a `Retry-After` header where waiting helps. The helpers in `lib/api/respond.ts` produce both forms.
 
-Implemented so far (v1.13: plus the `/search` page and `middleware.ts`): the two auth routes, `GET /api/players/[steamid]/games`, `GET /api/apps/[appid]`, `GET /api/apps/[appid]/insights`, `GET /api/deals`, `GET /api/search`, the four wishlist routes, the price-tracking cron route, the player sampling cron route (v1.11), and `POST /api/auth/logout`. Still to build: the other player and app routes in the table, and per-session inbound rate limiting on data routes (section 6.4). Data routes require Next.js 15.1 or later (`after`, async `params`).
+Implemented so far (v1.13: plus the `/search` page and `middleware.ts`): the two auth routes, `GET /api/players/[steamid]/games`, `GET /api/apps/[appid]`, `GET /api/apps/[appid]/insights`, `GET /api/deals`, `GET /api/search`, the four wishlist routes, the price-tracking cron route, `POST /api/auth/logout`, and `POST /api/auth/demo` (v1.15). (The player sampling cron route of v1.11 was removed in v1.15.) Still to build: the other player and app routes in the table, and per-session inbound rate limiting on data routes (section 6.4). Data routes require Next.js 15.1 or later (`after`, async `params`).
 
 ### 4.3 Suggested layout
 
@@ -300,6 +299,7 @@ app/
   (app)/dashboard/page.tsx  # verifies the session; dashboard, or the "Steam Account Required" card (implemented; v1.13)
   (app)/game/[appid]/page.tsx  # checks the AppID, renders the game page for everyone (implemented, v1.8; public v1.13)
   (app)/search/page.tsx     # public search results page, /search?q= (implemented, v1.13)
+  (app)/signin/page.tsx     # sign-in page: Steam button + demo account form; signed in -> ?next (implemented, v1.15)
   (app)/app/[appid]/page.tsx  # Steam-style /app/<id>: permanent redirect to /game/<id> (implemented, v1.13)
   (app)/                    # still to write: profile, library, friends
   globals.css               # Tailwind 4 entry and @theme colour tokens (page, chrome, surface, steam-*)
@@ -323,11 +323,11 @@ components/
   price-history-chart.tsx   # step-line price chart with 6M/1Y/2Y/All ranges, readout and table view (implemented)
   providers.tsx             # client providers: the one TanStack Query client and its defaults (implemented, v1.8.1)
   ui-kit.tsx                # shared: data age ticker, value meter, state panels, lazy-load hook (implemented)
-  sign-in-required.tsx      # "Steam Account Required" card and the "Sign in with Steam" button (implemented, v1.13)
+  sign-in-required.tsx      # "Steam Account Required" card, "Sign in with Steam" button, demo account form (implemented, v1.13; demo v1.15)
   auth-error-notice.tsx     # why the last sign-in failed, above the deals: Try again / Dismiss (implemented, v1.14)
   search-view.tsx           # client view for /search: GET form, result cards (implemented, v1.13)
-  api/                      # route handlers listed above
-  api/cron/                 # track-prices, sample-players (v1.11); warm + purge jobs still to write (protected by CRON_SECRET)
+  api/                      # route handlers listed above (v1.15 adds api/auth/demo)
+  api/cron/                 # track-prices; warm + purge jobs still to write (protected by CRON_SECRET; sample-players removed in v1.15)
 lib/
   steam/
     client.ts               # the ONLY module that reads STEAM_API_KEY (implemented)
@@ -344,7 +344,6 @@ lib/
     library-store.ts        # GetItems with tags for a whole library (implemented, v1.10)
     memory-cache.ts         # per-instance LRU in front of api_cache, fresh-only for reads (implemented, v1.9)
     review-backfill.ts      # bounded fill-in of missing review totals: bulk cache read + capped lookups (implemented)
-    player-recorder.ts      # records one player count reading via record_player_count; never throws (implemented, v1.11)
   itad/client.ts            # the ONLY module that reads ITAD_API_KEY; allowlisted endpoints (implemented)
   supabase/server.ts        # server-only admin client (implemented)
   auth/shared.ts            # cookie names, origin, rate limit, safe logging (implemented)
@@ -352,6 +351,8 @@ lib/
   auth/current-user.ts      # per-request session and profile for Server Components (layout + page share one lookup) (implemented, v1.13)
   auth/sign-in-link.ts      # "Sign in with Steam" href and the return-path allowlist; no server deps (implemented, v1.13)
   auth/auth-errors.ts       # ?auth_error= codes and their fixed messages; unknown codes become server_error (implemented, v1.14)
+  demo/credentials.ts       # demo username, password and SteamID; pure (implemented, v1.15)
+  demo/steam-fixtures.ts    # the demo profile's Steam answers (summary, library, recent, wishlist) in Steam's own shapes (implemented, v1.15)
   api/respond.ts            # response envelope and error helpers for data routes (implemented)
   api/client.ts             # browser-side fetch for our API: envelope check, ApiError, retry rules (implemented)
   api/game-cache.ts         # shared Cache-Control and prefetch rules for the per-game routes, server only (implemented, v1.9)
@@ -366,15 +367,13 @@ lib/
   wishlist-sort.ts          # pure wishlist sort orders for the browser (implemented)
   wishlist.ts               # Steam wishlist + watchlist merge, add, remove, server only (implemented)
   price-history.ts          # record and read our own daily price observations, server only (implemented)
-  player-counts.ts          # notes interest, hourly sampler (recordings kept, not shown), server only (implemented, v1.11)
   library-view.ts           # pure Dashboard filters, sorts and store payload types, shared by server and browser (implemented, v1.10)
   library.ts                # builds /api/library/store: picks games, attaches tag names, server only (implemented, v1.10)
   title-search.ts           # pure title normalising, inline matching and fuzzy scoring, shared by server and browser (implemented, v1.8)
   game-search.ts            # global search: Steam + catalog, merged and ranked, server only (implemented, v1.8)
   value.ts                  # cost-per-hour maths and the SIMULATED game length, shared by server and browser (implemented)
   validation.ts             # zod schemas: steamid, appid, vanity, search, country (implemented)
-supabase/migrations/        # SQL: steamlite_init.sql is migration 0001; 0002_price_history.sql; 0003_search_steam_apps.sql (v1.8); 0004_player_counts.sql (v1.11)
-.github/workflows/sample-players.yml  # hourly call to /api/cron/sample-players (v1.11)
+supabase/migrations/        # SQL: steamlite_init.sql is migration 0001; 0002_price_history.sql; 0003_search_steam_apps.sql (v1.8); 0005_remove_player_counts.sql (v1.15, optional; 0004 removed)
 middleware.ts                         # edge fast path: 401 for user-only API routes without a session cookie (v1.13)
 ```
 
@@ -382,7 +381,7 @@ middleware.ts                         # edge fast path: 401 for user-only API ro
 
 ### 4.4 Data model
 
-Ten tables in the `public` schema: seven created by `steamlite_init.sql` (migration 0001), `price_history` by `supabase/migrations/0002_price_history.sql`, and `player_counts` and `player_counts_daily` by `0004_player_counts.sql` (v1.11). Any schema change must be made as a new migration and reflected here in the same pull request.
+Eight tables in the `public` schema: seven created by `steamlite_init.sql` (migration 0001) and `price_history` by `supabase/migrations/0002_price_history.sql`. (`player_counts` and `player_counts_daily`, added by 0004 in v1.11, are dropped by the optional `0005_remove_player_counts.sql` in v1.15.) Any schema change must be made as a new migration and reflected here in the same pull request.
 
 | Table | Purpose | Primary key |
 |---|---|---|
@@ -394,8 +393,6 @@ Ten tables in the `public` schema: seven created by `steamlite_init.sql` (migrat
 | `steam_apps` | Local catalog of Steam apps for name search | `appid` |
 | `tracked_apps` | Apps a user has chosen to follow (the wishlist) | (`user_steamid`, `appid`) |
 | `price_history` | Lowest store price observed per app, country, and UTC day | (`appid`, `cc`, `observed_on`) |
-| `player_counts` | Highest concurrent-player reading per app and 10-minute slot, kept 31 days (v1.11) | (`appid`, `observed_at`) |
-| `player_counts_daily` | Highest reading per app and UTC day, kept indefinitely (v1.11) | (`appid`, `day`) |
 
 Relationships:
 
@@ -404,8 +401,6 @@ users (steamid) ──┬──< sessions (user_steamid)        ON DELETE CASCAD
                   └──< tracked_apps (user_steamid)    ON DELETE CASCADE
 steam_apps (appid) ──< tracked_apps (appid)           ON DELETE CASCADE
 steam_apps (appid) ──< price_history (appid)          ON DELETE CASCADE
-steam_apps (appid) ──< player_counts (appid)          ON DELETE CASCADE
-steam_apps (appid) ──< player_counts_daily (appid)    ON DELETE CASCADE
 
 api_cache, rate_buckets, openid_nonces: no foreign keys
 ```
@@ -473,36 +468,7 @@ create table price_history (
 
 Rows are written only by the function `record_price_observation(appid, cc, currency, price_initial, price_final, discount_percent)`. It keeps the **lowest** price seen that day (a later, higher observation does not overwrite it, so a sale that ends mid-day is not lost), does nothing for an app that is not in `steam_apps`, and returns whether a row changed. Like `take_quota`, it is `SECURITY INVOKER` with an empty `search_path` and executable only by `service_role`. The table has RLS enabled with no policies and no grants to `anon` or `authenticated`. The primary key serves every read (all days for one app and country, in date order), so there is no extra index. A read returns at most the 1,000 most recent days per app.
 
-`player_counts` and `player_counts_daily` (migration 0004, v1.11), plus a new column `steam_apps.players_viewed_at timestamptz` (when someone last viewed the game page; drives sampling):
-
-```sql
-create table player_counts (
-  appid        integer     not null references steam_apps (appid) on delete cascade,
-  observed_at  timestamptz not null,   -- start of a 10-minute UTC slot
-  players      integer     not null check (players >= 0),
-  primary key (appid, observed_at)
-);
-create index player_counts_observed_at_idx on player_counts (observed_at);  -- for the purge
-
-create table player_counts_daily (
-  appid    integer     not null references steam_apps (appid) on delete cascade,
-  day      date        not null,       -- UTC calendar day
-  peak     integer     not null check (peak >= 0),
-  peak_at  timestamptz not null,       -- when that peak was read
-  primary key (appid, day)
-);
-```
-
-Functions, all `SECURITY INVOKER` with `search_path = ''`, executable by `service_role` only; both tables have RLS on with no policies and no grants to `anon` or `authenticated`. The migration runs in one transaction and can be re-run.
-
-- `record_player_count(appid, players, at)` keeps the higher reading for the 10-minute slot and for the day (with the time of the day's peak). Does nothing (returns false) for an app not in `steam_apps`.
-- `note_player_interest(appid)` sets `players_viewed_at`, at most once an hour per game.
-- `player_count_stats(appid)` returns the 24-hour peak and its time, the all-time recorded peak and its time, and the first recorded day.
-- `player_count_series(appid, since, bucket_seconds)` returns the highest reading per bucket. Buckets under a day read `player_counts`; a day or longer read `player_counts_daily`. Bucket size must be 600 seconds to 31 days.
-- `player_sample_targets(limit)` lists watched games by number of watchers, then games viewed in the last 14 days.
-- `purge_player_counts(keep_days default 31)` deletes old 10-minute rows (never fewer than 7 days kept) and returns the count. Daily peaks are never purged.
-
-Size: one game sampled hourly writes about 720 fine rows a month (bounded by the purge) and 365 daily rows a year. 300 games is about 216,000 fine rows plus 110,000 daily rows a year, a few tens of MB.
+*The `player_counts` tables and their six functions (migration 0004, v1.11) were removed in v1.15; see section 4.1.*
 
 Constraints and what they mean for application code:
 
@@ -615,7 +581,7 @@ Implementation details (`lib/steam/cached-fetch.ts`):
 | Wishlist view (Steam wishlist + watchlist + lows) | `player:{steamid}:wishlist:{fnv1a(watchlist appids)}` | 30 min | 24 h | Key changes when the watchlist changes, so a watched game appears at once |
 | ITAD price history (all years) | `app:{appid}:itad-history:full:{cc}` | 12 h | 7 d | Global; history only grows. The `full` segment was added in v1.4 so entries holding ITAD's 3-month default are never reused |
 | Steam review totals | `app:{appid}:reviews` | 3 d | 14 d | Global; review counts move slowly. Read in bulk by Deals and the Wishlist |
-| Live concurrent players | `app:{appid}:players` | 10 min | 2 h | Global; the only fast-moving game fact. Each live refresh is also recorded in `player_counts` (v1.11) |
+| Live concurrent players | `app:{appid}:players` | 10 min | 2 h | Global; the only fast-moving game fact. (Recorded to `player_counts` from v1.11 until v1.15.) |
 | Developer, publisher, franchise, tag ids | `app:{appid}:store-meta:{cc}` | 24 h | 14 d | Global; GetItems for one app |
 | Steam tag names | `store:tags:english` | 7 d | 30 d | One entry for every user and game |
 | One game's prices at every store (ITAD), with store links | `app:{appid}:itad-prices:v2:{cc}` | 1 h | 24 h | Global; expanded Deals rows only |
@@ -798,9 +764,18 @@ Implemented in `app/api/auth/steam/login/route.ts`, `app/api/auth/steam/callback
 
 **Home page and sign-out (v1.14).** `/` redirects (307, temporary so it can change later) to `/deals` for every visitor, without reading a cookie or the database, so it cannot fail or show a sign-in wall. A known `auth_error` code on `/` is carried over to `/deals`, and anything else becomes `server_error`. Deals shows, to a signed-out visitor, the message for a known code (the code from the URL only ever selects our own text, `lib/auth/auth-errors.ts`) above the table, with "Try again" (a plain link to the sign-in route, returning to Deals) and "Dismiss"; a signed-in visitor never sees a stale one. A database failure while reading the session shows the public deals. `POST /api/auth/logout` deletes the session row, clears the cookie, and redirects (303) to `/deals`. It accepts only same-origin POSTs and is called by a plain HTML form in the navigation, so it works without JavaScript.
 
+**Demo sign-in (v1.15, ADR-42).** `POST /api/auth/demo` (`app/api/auth/demo/route.ts`) takes a plain form (`username`, `password`, `next`). In order:
+- It refuses other origins (403 `bad_origin`) and answers 404 when `DEMO_ACCOUNT=off`.
+- It applies the same 10-a-minute per-IP limit as the Steam routes; if the limit can't be checked, it refuses.
+- It compares the username (trimmed, any case) and the password with `demo` / `steamgauge`, both in constant time.
+- On success it upserts the demo user ("Demo Player", SteamID `76561190000000000`, which is below every real individual SteamID and so can never be a real account), empties the demo profile's `tracked_apps`, inserts a session exactly like the callback does (new random token, hash only), and redirects (303) to `safeReturnPath(next)` or `/dashboard`.
+- Failures redirect to `/signin?demo_error=invalid|rate_limited|server_error` (with `next` kept), shown as fixed messages. Only a reason code is logged, never what was typed.
+
+Steam never sees the demo SteamID: `steamWebApi` in `lib/steam/client.ts` first asks `demoSteamResponse` (`lib/demo/steam-fixtures.ts`), which answers `GetPlayerSummaries`, `GetOwnedGames`, `GetRecentlyPlayedGames` and `GetWishlist` for that one SteamID in Steam's own response shapes, with times relative to now. No key is sent and no quota is charged; caching, parsing, Deals flags and the wishlist merge run unchanged.
+
 Session cookie: `__Host-session`, an opaque 256-bit random token (stored only as `sessions.token_hash`), `HttpOnly; Secure; SameSite=Lax; Path=/`, 7-day lifetime. Logout deletes the session row. Rotation on use is planned for the session reader and is not yet implemented.
 
-Both routes are limited to 10 requests per minute per IP (section 6.4). Auth log lines contain a route, a reason code, and at most an error class name or Postgres error code: never parameters, cookies, tokens, SteamIDs, or IP addresses.
+The Steam login and callback routes, and the demo sign-in (v1.15), are each limited to 10 requests per minute per IP (section 6.4). Auth log lines contain a route, a reason code, and at most an error class name or Postgres error code: never parameters, cookies, tokens, SteamIDs, or IP addresses.
 
 We never see or handle a Steam password. Signing in proves SteamID ownership only; it grants us no extra Steam API access.
 
@@ -810,7 +785,7 @@ We never see or handle a Steam password. Signing in proves SteamID ownership onl
 - **Default table grants are revoked** from `anon` and `authenticated` on all seven tables, as a second layer behind RLS.
 - Authorization is enforced in application code: every handler that touches user-owned rows filters by the SteamID from the verified session, never from a request parameter.
 - `take_quota` has `EXECUTE` revoked from `public`, `anon`, and `authenticated` and granted only to `service_role`. It runs as `SECURITY INVOKER` with an empty `search_path`. Any future RPC function follows the same pattern.
-- The six player-count functions (v1.11, migration 0004) follow the same pattern: `SECURITY INVOKER`, `search_path = ''`, `EXECUTE` for `service_role` only, and RLS on both tables with no policies. Tested on Postgres 16: `anon` and `authenticated` are denied on the tables and the functions.
+- The six player-count functions of migration 0004 (v1.11) followed the same pattern; v1.15 removes them (`0005_remove_player_counts.sql`).
 - `search_steam_apps` (v1.8, migration 0003) follows that pattern: `SECURITY INVOKER`, `search_path = ''` with `extensions.`-qualified `pg_trgm` calls, `EXECUTE` for `service_role` only, input limited to 3–64 characters and results to 1–25 rows. It sets `pg_trgm.word_similarity_threshold = 0.45` for its own calls only. Tested on Postgres 16: `anon` and `authenticated` are refused, the trigram index is used, and the migration can be run again safely.
 - Run Supabase's Security Advisor before each release and resolve every finding.
 - If a later version adds browser-side Supabase (for example Realtime), that requires real RLS policies and a design review first. Do not ship the secret key to enable it.
@@ -911,6 +886,8 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 | ADR-39 | Edge middleware only as a cookie-shape fast path for user routes; the database check stays in each route (v1.13) | Validate sessions in middleware; no middleware | Sessions live in Postgres, which the edge can't reach cheaply. The middleware saves a function start for obviously signed-out calls, and deleting it would change nothing about who gets in |
 | ADR-40 | `/` redirects to `/deals`, the home view for everyone; the sign-in screen is gone (v1.14) | Render Deals at both `/` and `/deals`; keep a sign-in landing page | One address per view: the Deals tab highlights without a special case, bookmarks, the query cache and sign-in return paths agree, and history holds one entry. The redirect is server-side and costs one short round trip. Sign-in now lives in the top bar and on the personal pages, so a separate sign-in screen added a step for everyone |
 | ADR-41 | When ITAD fails, the local record is a labelled, never-cached stand-in that the browser rechecks; when ITAD simply has no record, the local record stays the shared answer (v1.14.1) | Return 503 and show an error; keep sharing the fallback like a complete answer | An error would hide data we have; sharing it showed a few days as if it were the whole history, for up to an hour. Telling the two cases apart keeps the honest fallback for games ITAD doesn't track |
+| ADR-42 | A demo account with a published username and password whose Steam data is sample data served in place of Steam (v1.15) | Point the demo at a real public Steam profile; add Supabase email and password accounts; give graders a real throwaway Steam account | Graders need to try the signed-in pages without Steam. A real profile is someone's personal data and can turn private at any time; email accounts would have no Steam library to show; a Steam account needs Steam Guard codes. Answering the four Steam calls about one reserved SteamID (below every real account) in `lib/steam/client.ts` keeps every other code path identical to a real sign-in |
+| ADR-43 | Remove the player-count recording (v1.15; reverses the "keep recording" part of ADR-35) | Keep recording for a possible future chart | Nothing has shown the readings since v1.12.2; the hourly sampler could use up to 7,200 Web API calls a day and needed migration 0004 and two GitHub secrets. Less to run, explain and grade |
 | ADR-37 | No peak date on the all-time card; ITAD's count only (v1.12.2; supersedes ADR-36) | Keep dating from our recordings when they hold the highest figure | ITAD's player data has no date field. A date from a different source than the number beside it, shown for only some games, read as inconsistent; the card now shows exactly what ITAD verifies |
 | ADR-36 | *Superseded by ADR-37.* Date the all-time peak only from SteamGauge's own recordings, when they hold the highest figure; otherwise show the count alone (v1.12.1) | A date from ITAD (requested); SteamDB's chart; the release date or "today" as a stand-in | ITAD's API has no peak date and SteamDB has no API (and forbids scraping). A stand-in date would be a guess shown as fact. Our readings carry their real time, so when ours is the peak, the date is exact |
 | ADR-20 | The deals pool comes from Steam (discounted apps among the global top 1,000 sellers); ITAD only enriches by Steam AppID | ITAD's deals list as the pool, with a reverse lookup to AppIDs | The ITAD-driven pool was dominated by obscure titles and missed major sales. Steam's own query defines "on sale" exactly as the store does |
@@ -942,11 +919,10 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 | Next.js or the host changes how a Route Handler's own `Cache-Control` is treated | Per-game answers stop being shared by the CDN (slower, not wrong) | Check the response headers on a deployed preview; the in-memory and Postgres caches still apply |
 | Hover prefetch raises request volume | More function invocations and database reads per visit | 120 ms intent delay, no touch prefetch, skip when cached or loading, 3 in flight, 120 per user per minute, lower quota tier |
 | ITAD has no player figures for many niche games (v1.12) | Peak cards show "N/A" | Shown as "N/A · Not tracked for this game" in the same card size; the live Steam count is unaffected |
-| The hourly sampler is not scheduled (secrets unset, GitHub disables scheduled workflows after 60 days without repository activity) | Readings only when someone views a game; gaps in the recordings (not shown since v1.12) | Nothing shows the recordings yet, so gaps cost nothing today; the job's JSON result shows `read` and `stoppedEarly`; re-enable the workflow or move to Vercel Pro or `pg_cron` |
-| Sampling 300 games an hour uses up to 7,200 Web API calls a day | Less headroom for user requests | Runs on the cron quota tier and stops on `quota_exhausted` or `throttled`; `SAMPLE_MAX_APPS` can be lowered |
 | ITAD `games/info/v2` `players` fields (`day` = 24-hour peak, `peak` = all-time) taken from the documented response sample without a live call (v1.11.1) | A card labelled with the wrong window. ITAD's own game pages show the Peak figure beside "Last two weeks", so `peak` may cover a recent window rather than all time | Each field is optional and validated; compare one well-known game's `peak` against its SteamDB all-time peak before launch, and relabel the card if it is a two-week figure |
 | Signed-out traffic on public routes (v1.13) | More Steam, Storefront and ITAD calls on cache misses | Per-IP limits (30–60 a minute), the lower anonymous quota tier, the same shared caches and CDN sharing as before; most requests are cache hits |
 | Many visitors behind one IP (campus or office network) share a signed-out limit (v1.13) | Some see 429 on busy networks | Limits are per minute and generous for browsing; signing in moves a visitor to the per-user budget |
+| The demo account's username and password are public (v1.15) | Anyone can sign in to it and change its watchlist | It holds only sample Steam data and a watchlist emptied at every demo sign-in; it can reach no real account; sign-in is limited to 10 a minute per IP; `DEMO_ACCOUNT=off` turns it off after grading |
 | Quota bug (for example a refresh loop) | Budget burned | Governor is enforced in the database, not in app code; per-minute ceiling limits damage |
 
 Open questions for the team:

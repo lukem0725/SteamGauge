@@ -208,7 +208,7 @@ export async function allowAuthRequest(request: NextRequest): Promise<boolean> {
  * messages (database messages can quote the values involved).
  */
 export function logAuthFailure(
-  route: "login" | "callback" | "logout",
+  route: "login" | "callback" | "logout" | "demo",
   reason: string,
   detail?: { errorName?: string; dbCode?: string },
 ): void {

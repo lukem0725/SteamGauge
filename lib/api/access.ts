@@ -29,11 +29,11 @@ export const API_ROUTE_ACCESS = {
   "/api/players/[steamid]/games": "user",
 
   "/api/cron/track-prices": "cron",
-  "/api/cron/sample-players": "cron",
 
   "/api/auth/steam/login": "auth",
   "/api/auth/steam/callback": "auth",
   "/api/auth/logout": "auth",
+  "/api/auth/demo": "auth",
 } as const satisfies Record<string, RouteAccess>;
 
 /** The user-only routes as middleware patterns (see middleware.ts). */

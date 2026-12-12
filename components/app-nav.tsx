@@ -31,7 +31,7 @@ import type { ReactNode } from "react";
 
 import { GlobalSearch } from "@/components/global-search";
 import { PAGE_WIDTH } from "@/components/layout-width";
-import { signInHref } from "@/lib/auth/sign-in-link";
+import { signInPageHref } from "@/lib/auth/sign-in-link";
 
 /** What the navigation shows about the signed-in user. Never a token. */
 export interface NavUser {
@@ -224,12 +224,15 @@ function AccountMenu({ user }: { user: NavUser }) {
   );
 }
 
-/** "Sign in with Steam", back to this page afterwards (v1.13). Short label on phones. */
+/**
+ * "Sign in with Steam", back to this page afterwards (v1.13). Short label on
+ * phones. Since v1.15 it opens the sign-in page, which also offers the demo
+ * account, rather than going straight to Steam.
+ */
 function SignInLink({ returnTo }: { returnTo: string | null }) {
   return (
-    // A plain <a>, never next/link: a prefetch must not start the OpenID flow (doc 6.2).
     <a
-      href={signInHref(returnTo)}
+      href={signInPageHref(returnTo)}
       className="inline-flex min-h-10 shrink-0 items-center rounded-xl bg-steam-400 px-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-steam-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steam-200 focus-visible:ring-offset-2 focus-visible:ring-offset-chrome"
     >
       <span className="sm:hidden" aria-hidden="true">

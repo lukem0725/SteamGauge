@@ -41,7 +41,6 @@ import {
 } from "./insights";
 import type { ItadAppPriceData, ItadPlayersData } from "./composites";
 import { LIBRARY_STORE_MAX_APPS, type LibraryStoreData } from "./library-store";
-import { recordPlayerCount } from "./player-recorder";
 import type { SteamSearchData } from "./search";
 import { parseStoreSpecials } from "./specials";
 import type {
@@ -903,8 +902,6 @@ export async function getCurrentPlayers(
     resource: "currentPlayers",
     keyArgs: [id],
     validate: (raw) => parseCurrentPlayers(raw, id),
-    // Every live reading is also saved for the player history chart (v1.11).
-    onRefreshed: (data) => recordPlayerCount(id, data.count),
     session: context.session,
     waitUntil: context.waitUntil,
     priority: context.priority,

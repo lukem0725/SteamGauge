@@ -32,7 +32,6 @@ import { takeVisitorQuota } from "@/lib/api/visitor-limit";
 import { getSessionUser } from "@/lib/auth/session";
 import { SESSION_COOKIE } from "@/lib/auth/shared";
 import { buildGameInsights } from "@/lib/game-insights";
-import { notePlayerInterest } from "@/lib/player-counts";
 import { appIdSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -71,10 +70,6 @@ export async function GET(
 
     const complete = result.status === "ok" && result.data.unavailable.length === 0;
     if (prefetch && !complete) return errorResponse("prefetch_declined", 503);
-
-    // A game's details were opened (not a hover guess): keep it on the
-    // hourly player sampler's list for 14 days. After the response; never throws.
-    if (modeParam === "full" && !prefetch) after(() => notePlayerInterest(appid.data));
 
     // Same for every user: a complete answer may be shared by the CDN.
     return resultResponse(result, complete ? sharedCacheControl(result.meta, INSIGHTS_CDN) : NO_SHARED_CACHE);

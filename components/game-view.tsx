@@ -39,7 +39,7 @@ import {
   secondaryButton,
 } from "@/components/ui-kit";
 import { apiGet, apiSend } from "@/lib/api/client";
-import { signInHref } from "@/lib/auth/sign-in-link";
+import { signInPageHref } from "@/lib/auth/sign-in-link";
 import type { GameInsights } from "@/lib/game-insights";
 import type { AppDetails } from "@/lib/steam/endpoints";
 import type { ReviewSummary } from "@/lib/steam/reviews";
@@ -214,7 +214,7 @@ function GameHeader({
               {signedIn ? (
                 <WatchButton appid={app.appid} name={app.name} />
               ) : (
-                <a href={signInHref(`/game/${app.appid}`)} className={secondaryButton}>
+                <a href={signInPageHref(`/game/${app.appid}`)} className={secondaryButton}>
                   Sign in to watch
                   <span className="sr-only"> {app.name} with your Steam account</span>
                 </a>

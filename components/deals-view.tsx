@@ -60,7 +60,7 @@ import { pageContainer } from "@/components/layout-width";
 import { TitleFilter } from "@/components/title-filter";
 import { apiGet, apiSend } from "@/lib/api/client";
 import type { SessionUser } from "@/lib/auth/session";
-import { signInHref } from "@/lib/auth/sign-in-link";
+import { signInPageHref } from "@/lib/auth/sign-in-link";
 import {
   DEFAULT_FILTERS,
   DEFAULT_SORT,
@@ -834,7 +834,7 @@ function Footnotes({
 function SignInHint({ children }: { children: ReactNode }) {
   return (
     <p className="mb-2 text-xs leading-relaxed text-slate-500">
-      <a href={signInHref("/deals")} className="font-medium text-steam-300 underline underline-offset-2 hover:text-steam-200">
+      <a href={signInPageHref("/deals")} className="font-medium text-steam-300 underline underline-offset-2 hover:text-steam-200">
         Sign in with Steam
       </a>{" "}
       {children}
@@ -1349,7 +1349,7 @@ function WatchToggle({ row, steamid }: { row: DealRow; steamid: string | null })
     // Signed out (v1.13): watching needs an account, so offer to sign in and come back here.
     return (
       <a
-        href={signInHref("/deals")}
+        href={signInPageHref("/deals")}
         className="inline-flex min-h-9 items-center rounded-lg border border-slate-700 px-2.5 text-xs font-medium text-slate-300 transition-colors hover:border-steam-400/60 hover:bg-steam-400/10 hover:text-steam-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steam-400"
         title="Sign in with Steam to watch games"
       >

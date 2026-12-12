@@ -5,8 +5,8 @@ import "server-only";
  *
  * The check every /api/cron/* route makes: `Authorization: Bearer $CRON_SECRET`,
  * compared in constant time. An unset or short secret never authorizes
- * anything. (Moved out of the price-tracking route in v1.11 so the player
- * sampler shares it.)
+ * anything. (Moved out of the price-tracking route in v1.11; the player
+ * sampler that also used it was removed in v1.15.)
  */
 import { timingSafeEqual } from "node:crypto";
 
