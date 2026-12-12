@@ -18,11 +18,11 @@
  * here, so re-opening a row or scrolling back to a card costs nothing.
  * Only types are imported from server-only modules.
  */
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
 import { PriceHistoryChart, formatDay } from "@/components/price-history-chart";
-import { HISTORY_RECHECK_LIMIT, historyQuery, insightsQuery } from "@/components/game-queries";
+import { HISTORY_RECHECK_LIMIT, historyQuery, historyQueryKey, insightsQuery } from "@/components/game-queries";
 import { formatMoney, useInViewOnce } from "@/components/ui-kit";
 import type { GameInsights, InsightsMode } from "@/lib/game-insights";
 import type { PriceHistory } from "@/lib/price-history";
@@ -68,6 +68,12 @@ export function PriceHistoryPanel({
   const enabled = eager || inView;
 
   const history = useQuery({ ...historyQuery(appid), enabled });
+  // How many answers this query has had. It lives on the query's own state
+  // (QueryState.dataUpdateCount), not on useQuery's result (v1.14.2). The
+  // panel re-renders whenever a fetch ends (it reads isFetching), so this is
+  // current whenever it is read.
+  const queryClient = useQueryClient();
+  const answers = queryClient.getQueryState(historyQueryKey(appid))?.dataUpdateCount ?? 0;
 
   const data = history.data?.status === "ok" ? history.data.data : null;
 
@@ -85,7 +91,7 @@ export function PriceHistoryPanel({
         <>
           {data.pendingFullHistory ? (
             <PendingHistoryNote
-              givenUp={history.dataUpdateCount > HISTORY_RECHECK_LIMIT && !history.isFetching}
+              givenUp={answers > HISTORY_RECHECK_LIMIT && !history.isFetching}
               onRetry={() => void history.refetch()}
             />
           ) : null}
